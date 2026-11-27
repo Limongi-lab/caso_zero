@@ -71,14 +71,17 @@ def reduzir(jornada):
     while mudou:
         mudou = False
         for i in range(len(atual)):
-            candidata = atual[:i] + atual[i + 1:]
-            if candidata and diverge(candidata):
-                atual, mudou = candidata, True
+            cand = atual[:i] + atual[i + 1:]
+            if cand and diverge(cand):
+                atual, mudou = cand, True
                 break
     return atual
 
 
 def causa(jornada):
+    # Limitacao do prototipo: este rotulo so distingue os dois bugs plantados
+    # no motor. Com reembolso na jornada minima, e "reembolso parcial";
+    # sem reembolso, e "borda da janela". Um bug diferente seria rotulado errado.
     return "reembolso parcial" if any(e.tipo == "reembolso" for e in jornada) else "borda da janela de atribuicao"
 
 
