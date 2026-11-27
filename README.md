@@ -1,42 +1,31 @@
 # Caso Zero
 
-Protótipo do Desafio de Inovação, Programa de Estágio YouShop 2027.
+Protótipo que fiz para o Desafio de Inovação do estágio da YouShop (2027).
 
-**Ideia:** transformar um relato vago ("minha comissão não caiu") em um caso reproduzível para o QA.
+A ideia é pegar um relato vago, tipo "minha comissão não caiu", e chegar num passo a passo que o QA consiga reproduzir.
 
 ## Como rodar
 
-Precisa apenas de Python 3.7 ou superior, sem bibliotecas externas.
+Precisa do Python 3.7 ou mais novo. Não precisa instalar nada.
 
 ```bash
 python caso_zero.py
 ```
 
-## O que o protótipo faz
+## Como funciona
 
-1. Gera 5.000 jornadas aleatórias de cliques, vendas e reembolsos (semente fixa, resultado repetível).
-2. Compara um motor de comissão com a especificação.
-3. Quando os dois divergem, remove eventos até chegar a uma jornada em que não dá para tirar mais nenhum sem a falha sumir.
-4. Imprime os passos, o resultado esperado e o obtido.
+O código cria 5.000 jornadas aleatórias (clique, venda e reembolso) e compara o resultado do motor de comissão com o que deveria acontecer. Quando dá diferença, ele vai tirando eventos para deixar o caso menor, sem perder o erro.
 
-O motor tem dois bugs plantados:
+Coloquei dois bugs de propósito no motor:
 
-- **Borda da janela de atribuição:** usa `< 7` dias, mas a especificação aceita `<= 7`.
-- **Reembolso parcial:** só estorna comissão quando o reembolso cobre o valor da venda; a especificação estorna proporcionalmente ao valor reembolsado.
+- na janela de 7 dias, a venda feita no 7º dia fica de fora;
+- no reembolso parcial, a comissão não é descontada.
 
-## Proposta completa e o que ainda não está implementado
+## O que ainda falta
 
-| Etapa | Situação |
-| --- | --- |
-| IA lê o ticket e propõe hipóteses de jornada | Próximo passo |
-| Jornadas geradas a partir dessas hipóteses | Próximo passo (hoje são aleatórias) |
-| Simulação e comparação com a especificação | Implementado |
-| Redução da jornada | Implementado |
-| Relatório com passos, esperado e obtido | Implementado (saída no terminal) |
-| Geração de teste automatizado para o QA | Próximo passo |
+Por enquanto só funcionam a simulação e a redução do caso. Ainda quero fazer:
 
-## Limitações
+- a IA ler o ticket e sugerir as jornadas (hoje elas são aleatórias);
+- gerar o teste automatizado para o QA.
 
-- A função `causa()` só distingue os dois bugs plantados: se a jornada reduzida tem reembolso, o rótulo é "reembolso parcial"; se não tem, é "borda da janela de atribuição". Um bug diferente receberia um rótulo errado.
-- O programa guarda um exemplo por rótulo.
-- A especificação foi escrita no próprio protótipo. Em um uso real, ela precisaria ser revisada pelo time de produto.
+Outra limitação: o nome de cada falha só funciona para esses dois bugs. O código apenas olha se o caso tem reembolso ou não.
